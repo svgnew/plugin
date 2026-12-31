@@ -2,13 +2,11 @@
   "name": "svg-vectorizer",
   "displayName": "SVG.new",
   "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "author": {
     "name": "SVG.new",
     "email": "contact@svg.new"
   },
-  "homepage": "https://svg.new",
-  "repository": "https://github.com/svgnew/plugin",
   "license": "MIT",
   "keywords": [
     "svg",
@@ -17,6 +15,5 @@
     "vector-graphics",
     "tracing",
     "design"
-  ],
-  "privacyPolicyUrl": "https://svg.new/privacy"
+  ]
 }

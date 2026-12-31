@@ -6,19 +6,17 @@
   },
   "metadata": {
     "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
-    "version": "1.4.1"
+    "version": "1.4.2"
   },
   "plugins": [
     {
       "name": "svg-vectorizer",
       "source": ".",
       "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "author": {
         "name": "SVG.new"
       },
-      "homepage": "https://svg.new",
-      "repository": "https://github.com/svgnew/plugin",
       "license": "MIT",
       "keywords": [
         "svg",
