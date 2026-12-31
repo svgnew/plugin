@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
-    "version": "1.4.3"
+    "version": "1.4.4"
   },
   "plugins": [
     {
       "name": "svg-vectorizer",
       "source": ".",
       "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "author": {
         "name": "Nutmeg Studios LLC"
       },
