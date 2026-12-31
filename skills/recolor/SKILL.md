@@ -1,26 +1,12 @@
 ---
 name: recolor
-description: "Change colors in an SVG file. Map old colors to new colors. Triggers on: recolor svg, change svg color, replace color in svg, swap colors."
+description: Replace colors in SVG files or change specific shapes in a saved SVG.new design.
 ---
 
-# Recolor SVG
+# Recolor an SVG
 
-Replace colors in an SVG by mapping old colors to new ones.
+Use the SVG.new connection and the user's chosen design. If needed, ask the user to sign in through the connection. Ask which colors to replace when the intended mapping is unclear.
 
-## Before you start
+For a saved design, use its ID from the conversation or locate the requested item with `list_vectorizations`. Check `inspect_svg` with `preview: true` for shape indices and colors. Use `edit_svg` with the chosen `color_map` or `shapes`. Preview the new copy and call `download_svg` with its new ID when the user wants a file.
 
-Use the svg.new MCP tools from this plugin (named `mcp__plugin_svg-vectorizer_svg-new__*`, or `mcp__svgnew__*` if the user connected the server directly). They sign in with the user's svg.new account, so no API key is involved. If the tools are missing or say sign-in is needed, ask the user to run `/mcp`, pick the svg.new server and choose **Authenticate**.
-
-## Steps
-
-1. Read the SVG named in the request or `$ARGUMENTS`.
-2. Work out which colors to replace. Ask the user if they didn't say.
-3. Build a color map such as `{ "#ff0000": "#0000ff" }`.
-4. Call `recolor_svg` with `color_map` and the SVG, either as `svg` (the file's text) or as `svg_url` (a public link, such as a download link from an earlier result).
-5. Write the result back to the file, or to a new file if the user prefers. If it came back as a download link, save it with `curl -sL -o <file> "<link>"`.
-
-## Notes
-
-- Free: no credits are used.
-- Colors match case-insensitively. Hex (#RGB, #RRGGBB), named colors and rgb() values all work.
-- Fill colors change; strokes are left alone.
+For a supplied SVG, use `recolor_svg` with the SVG text in `svg` or the user’s HTTPS link in `svg_url`. For example, `{"#ff0000":"#0000ff"}` replaces red fills with blue. Return the actual SVG or its signed link. Save a separate file unless the user requested an overwrite. Recoloring uses no credits.

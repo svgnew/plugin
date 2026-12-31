@@ -1,85 +1,42 @@
-# svg.new Plugin for Claude Code
+# SVG.new for Claude
 
-Convert images to SVG vectors, edit colors, simplify paths, remove backgrounds, and batch process — directly from Claude Code.
+Draw a vector icon from paths or turn a PNG, JPEG or WebP image into an editable SVG. Preview the result, adjust individual shapes and save the original and an edited copy.
 
-The plugin connects Claude to the hosted svg.new MCP server (`https://svg.new/api/mcp`) and adds skills that tell Claude when and how to use it. You sign in with your svg.new account; there is no API key to copy.
+## Connect
 
-## Install
+Add SVG.new from the Claude directory and approve the connection on SVG.new. You can create an account there or sign in to an existing one. In Claude Code you can also install the plugin from this repository.
 
-### Option 1: Plugin marketplace (recommended)
-
-```
+```text
 /plugin marketplace add svgnew/plugin
 /plugin install svg-vectorizer@svg-new-tools
 ```
 
-Then run `/mcp`, pick the `svg-new` server from the plugin, and choose **Authenticate** to sign in to svg.new in your browser.
+Open `/mcp`, choose the plugin’s `svg-new` server and select **Authenticate**. The plugin uses OAuth with `https://svg.new/api/mcp`. Account credentials stay on the sign-in page.
 
-### Option 2: Only the MCP server
+## Try it
 
-```bash
-claude mcp add --transport http --scope user svgnew https://svg.new/api/mcp
-```
+- “Draw a two-color sailboat icon using vector paths. Show me a preview and save it as sailboat.svg.”
+- “Make a copy with orange sails at 64 pixels wide. Keep the original and give me both files.”
+- “Trace this logo, remove the background using the original image and reduce it to four colors.”
 
-Then `/mcp` → `svgnew` → **Authenticate**. The same URL works as a custom connector in the Claude apps and in any MCP client that supports OAuth.
+## Skills
 
-### Option 3: Local MCP server with an API key
+| Claude Code command | Task |
+| --- | --- |
+| `/svg-vectorizer:vectorize` | Draw an icon, trace an image, inspect a saved design, edit a copy or download an SVG |
+| `/svg-vectorizer:recolor` | Replace fill colors or change selected shapes |
+| `/svg-vectorizer:simplify` | Reduce the palette |
+| `/svg-vectorizer:remove-background` | Use the original raster to remove an SVG background |
+| `/svg-vectorizer:batch` | Trace up to ten images per batch |
 
-For MCP clients without OAuth, run the npm package with an API key from [svg.new/account](https://svg.new/account):
+## Files and credits
 
-```bash
-claude mcp add svg-new -e SVG_NEW_API_KEY=svk_your_key_here -- npx -y @svgnew/mcp
-```
+An SVG.new account is required. Tracing and background removal each use one credit per image. Drawing paths, previews, edits and downloads use no credits. `get_account` checks the signed-in email and remaining credits.
 
-### Option 4: Skill only
+`create_svg` draws explicit vector paths. `inspect_svg` returns a shape list and an optional preview. `edit_svg` preserves the original and saves a copy with a new ID. Use that ID with `download_svg` to get a fresh one-hour download link. Keep signed links, editor links and design IDs private. Browser-only changes to a design stay in that browser.
 
-```bash
-mkdir -p ~/.claude/skills/svg-new && curl -s https://svg.new/skill.md -o ~/.claude/skills/svg-new/SKILL.md
-```
+## Privacy and support
 
-## Accounts and credits
+The plugin sends the requested image, SVG, paths or edit instructions to SVG.new. Tracing, drawing and editing save designs in your SVG.new account history. The service retains that history while the account exists. The connector uses `https://svg.new/api/mcp` and SVG.new file storage at `https://my.svg.new` for uploads and downloads. Background removal sends the source image to Replicate for processing.
 
-Sign up at [svg.new](https://svg.new). Free accounts get 3 vectorizations a day; Pro gets 1,000 a month. Vectorizing and background removal use credits; recoloring and simplifying are free.
-
-## Available Skills
-
-| Skill | Command | Cost |
-|-------|---------|------|
-| **Vectorize** | `/svg-vectorizer:vectorize logo.png` | 1 credit |
-| **Recolor** | `/svg-vectorizer:recolor output.svg` | Free |
-| **Simplify** | `/svg-vectorizer:simplify output.svg` | Free |
-| **Remove Background** | `/svg-vectorizer:remove-background output.svg` | 1 credit |
-| **Batch** | `/svg-vectorizer:batch ./images/` | 1 credit/image |
-
-Or just ask naturally — the skills trigger automatically:
-- "vectorize this logo"
-- "convert all PNGs in this folder to SVG"
-- "change the red to blue in icon.svg"
-- "reduce this SVG to 4 colors"
-
-## MCP Tools
-
-- `vectorize` — Convert a PNG, JPEG or WebP image to SVG (inline, by public URL, or by `upload_id`)
-- `create_upload` — Get an upload link for sending a local image up to 20 MB without pasting it into the chat
-- `recolor_svg` — Change SVG colors
-- `simplify_svg` — Reduce an SVG's color palette
-- `remove_background` — Remove an SVG's background using the original image
-- `batch_vectorize` / `get_batch_status` — Process many images and poll progress
-- `list_vectorizations` — View your recent conversions
-- `vectorize_file`, `remove_background_file`, `batch_vectorize_files` — The same, for clients that pass attached files
-
-Large inputs go by reference (`image_url`, `upload_id`, `svg_url`), and large results come back as one-hour download links.
-
-## Privacy
-
-svg.new processes the images and SVGs you send it to produce your results and keeps your conversion history in your account while the account exists. Besides the MCP server at `https://svg.new/api/mcp`, the skills talk to one other address, svg.new's own file storage at `https://my.svg.new`: `create_upload` returns an upload link there for local files, and large results come back as one-hour download links from there. Background removal sends the image to Replicate for processing. Nothing else leaves your machine. See the [privacy policy](https://svg.new/privacy) and [terms](https://svg.new/terms).
-
-## Support
-
-[svg.new/support](https://svg.new/support) or contact@svg.new.
-
-## Links
-
-- [svg.new](https://svg.new) — Web app
-- [API Documentation](https://svg.new/developers) — REST API reference
-- [Pricing](https://svg.new/pricing) — Plans and credits
+[Privacy policy](https://svg.new/privacy) · [Terms](https://svg.new/terms) · [Support](https://svg.new/support) · contact@svg.new

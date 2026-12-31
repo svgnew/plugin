@@ -1,30 +1,28 @@
 ---
 name: vectorize
-description: "Convert a raster image (PNG, JPG, WebP) to a clean, scalable SVG vector with svg.new. Triggers on: vectorize, convert to svg, trace image, image to svg, make svg, png to svg, jpg to svg."
+description: Draw SVG icons and diagrams from paths, trace PNG, JPEG or WebP images, and preview, edit or download SVG.new designs.
 ---
 
-# Vectorize Image to SVG
+# Create and edit SVGs
 
-Convert a raster image to a clean SVG with svg.new's tracing engine.
+Use SVG.new for the design or image the user requested. If disconnected, ask the user to connect through Claude and approve access on SVG.new. In Claude Code, the connection is under `/mcp`. Resume the request after approval. Never ask for credentials in chat.
 
-## Before you start
+## Draw a design
 
-Use the svg.new MCP tools from this plugin (named `mcp__plugin_svg-vectorizer_svg-new__*`, or `mcp__svgnew__*` if the user connected the server directly). They sign in with the user's svg.new account, so no API key is involved. If the tools are missing or say sign-in is needed, ask the user to run `/mcp`, pick the svg.new server and choose **Authenticate**.
+For an original icon, logo or diagram, compose explicit vector paths and use `create_svg` with `width`, `height` and `paths`. Each path needs its own `d` geometry. Use hex colors for fills and strokes. A design drawn from paths does not need a reference image.
 
-Don't fall back to a local tracer (vtracer, potrace) unless the user asks for one.
+## Trace an existing image
 
-## Steps
+Use only the source the user specified. If it is missing, ask for it. Accept PNG, JPEG or WebP up to 20 MB per image. A trace uses one credit.
 
-1. Find the image from the user's request or `$ARGUMENTS`. svg.new takes PNG, JPEG and WebP.
-2. Send it to the `vectorize` tool in one of three ways:
-   - **Public HTTPS link:** pass it as `image_url` (up to 20 MB).
-   - **Small local file (up to about 100 KB):** read it, base64-encode it and pass `image` as `data:<mime>;base64,<data>` (`image/png`, `image/jpeg` or `image/webp`).
-   - **Larger local file (up to 20 MB):** call `create_upload`. It returns an `upload_id` and a `put_url`. Upload the file there with an HTTP PUT, for example `curl -sS -X PUT -H "Content-Type: image/png" --upload-file <path> "<put_url>"`, then call `vectorize` with the `upload_id`.
-3. Save the result next to the input with an `.svg` extension. Write the SVG text if it came back inline; if it came back as a download link (valid for one hour), save it with `curl -sL -o <name>.svg "<link>"`.
-4. Report the output path, size, path count and the credits remaining.
+- For an attached file, use `vectorize_file` with the provided file reference.
+- For a public HTTPS image link, pass `image_url` to `vectorize`. For a small local image use a base64 image data URL in `image`.
+- For a larger local image, use `create_upload` and send only that image to the returned signed HTTPS upload URL on `my.svg.new`. Pass the `upload_id` to `vectorize`.
 
-## Notes
+## Inspect, edit or download
 
-- Each vectorization costs 1 credit. Free accounts get 3 a day.
-- Pass `output: "url"` to always get a download link instead of inline SVG.
-- The result's ID opens in the editor at `https://svg.new/edit/<id>`.
+Use the saved ID from the current task. For a request about earlier work, use `list_vectorizations` to find the intended design. Clarify ambiguous choices. Check `get_account` only if the user asks about the connection or credit balance.
+
+Use `inspect_svg` with `preview: true` to see indexed shapes. Apply the requested changes with `edit_svg`. Use the new ID for subsequent edits and previews. Preserve the original ID if the user wants both versions.
+
+For a saved design, use `download_svg` with the chosen ID and a safe .svg filename. Set `inline: true` to request a small embedded SVG. Save the actual result if the client supports files or give the user the one-hour link. Keep links private and avoid overwriting existing files without permission. Drawing paths, inspecting, editing and downloading use no credits.

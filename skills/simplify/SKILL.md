@@ -1,27 +1,12 @@
 ---
 name: simplify
-description: "Reduce the number of colors in an SVG using quantization. Triggers on: simplify svg, reduce svg colors, fewer colors, quantize svg, minimize svg colors."
+description: Reduce the color palette of a supplied SVG or a saved SVG.new design.
 ---
 
-# Simplify SVG Colors
+# Simplify SVG colors
 
-Reduce the number of distinct colors in an SVG with median-cut quantization.
+Use the SVG.new connection for the requested file or design. If disconnected, ask the user to sign in through the connection. Choose `max_colors` from the requested palette size, from 1 through 256. Clarify the target if needed.
 
-## Before you start
+For a saved design, use the ID from the task or find the requested item with `list_vectorizations`. Check `inspect_svg` with `preview: true`, use `edit_svg` with `max_colors` and preview the saved copy. Use the new ID with `download_svg` for a fresh link.
 
-Use the svg.new MCP tools from this plugin (named `mcp__plugin_svg-vectorizer_svg-new__*`, or `mcp__svgnew__*` if the user connected the server directly). They sign in with the user's svg.new account, so no API key is involved. If the tools are missing or say sign-in is needed, ask the user to run `/mcp`, pick the svg.new server and choose **Authenticate**.
-
-## Steps
-
-1. Read the SVG named in the request or `$ARGUMENTS`.
-2. Decide `max_colors`. Ask the user if they didn't say; 2, 4, 8 and 16 are common.
-3. Call `simplify_svg` with `max_colors` and the SVG, as `svg` (the file's text) or `svg_url` (a public link, such as a download link from an earlier result).
-4. Report the color count before and after.
-5. Write the simplified SVG to the file. If it came back as a download link, save it with `curl -sL -o <file> "<link>"`.
-
-## Notes
-
-- Free: no credits are used.
-- `max_colors` can be 1 to 256.
-- Similar colors merge; distant colors stay distinct. Gradient stops are reduced too.
-- Shapes with `fill="none"` are not affected.
+For a supplied SVG, use `simplify_svg` with `max_colors` and the SVG text in `svg` or the user's HTTPS link in `svg_url`. Return the simplified SVG or the actual download link. Report color counts when available. Keep the source intact unless the user requests an overwrite. Simplifying colors uses no credits.
