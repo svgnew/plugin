@@ -1,14 +1,12 @@
 ---
 name: batch
-description: Convert a specific set of PNG, JPEG or WebP images to SVG and check the results of a batch.
+description: Trace multiple selected images into SVGs and report the result for each image in a batch.
 ---
 
-# Trace a batch
+# Trace several images
 
-Use the SVG.new connection. If disconnected, ask the user to sign in through the connection. Select only the images the user specified. Confirm ambiguous selections before sending files. A batch takes up to ten images and costs one credit per image.
+Use the connector included with this plugin. Confirm the set of images when the selection is ambiguous. Each image uses one credit and a batch holds up to ten PNG, JPEG or WebP images.
 
-For attached files, pass their supplied references to `batch_vectorize_files`. For other inputs, pass public HTTPS links as `image_urls`, small image data URLs as `images` or upload references as `upload_ids` to `batch_vectorize`. For a local image up to 20 MB, `create_upload` supplies a signed HTTPS upload URL at `my.svg.new`. Upload only that image.
+Send the selected attachments to the batch tracing tool. Keep the returned batch identifier and use it to check progress. Do not repeat a submission that is still running. If the job needs more time, report its current state and retain the identifier.
 
-Keep the returned batch ID. Use `get_batch_status` to check the job. If it is still running, report the actual status and retain the ID for a later check. Avoid resubmitting the same job. Report successful and failed items separately.
-
-Return the actual download links for completed items or save the files to the requested destination without overwriting unrelated files. For a saved design with an expired link, call `download_svg` with its saved ID.
+Return the completed SVG files. Report individual failures and the actual counts. Preserve the source images.

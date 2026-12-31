@@ -1,12 +1,10 @@
 ---
 name: simplify
-description: Reduce the color palette of a supplied SVG or a saved SVG.new design.
+description: Reduce the color palette of an SVG file or a saved design for printing, cutting or screen use.
 ---
 
-# Simplify SVG colors
+# Simplify a palette
 
-Use the SVG.new connection for the requested file or design. If disconnected, ask the user to sign in through the connection. Choose `max_colors` from the requested palette size, from 1 through 256. Clarify the target if needed.
+Use the included connector for the requested SVG. Choose a palette limit between 1 and 256 based on the user’s request. Ask for the target if it is unclear.
 
-For a saved design, use the ID from the task or find the requested item with `list_vectorizations`. Check `inspect_svg` with `preview: true`, use `edit_svg` with `max_colors` and preview the saved copy. Use the new ID with `download_svg` for a fresh link.
-
-For a supplied SVG, use `simplify_svg` with `max_colors` and the SVG text in `svg` or the user's HTTPS link in `svg_url`. Return the simplified SVG or the actual download link. Report color counts when available. Keep the source intact unless the user requests an overwrite. Simplifying colors uses no credits.
+For saved artwork, inspect a preview, apply the palette limit to a new copy and preview the result. For supplied SVG text, use the connector’s palette simplification tool. Return the actual SVG and summarize the color counts if available. Keep the original unchanged. Palette simplification uses no credits.

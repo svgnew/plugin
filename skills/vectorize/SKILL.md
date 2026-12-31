@@ -1,28 +1,24 @@
 ---
 name: vectorize
-description: Draw SVG icons and diagrams from paths, trace PNG, JPEG or WebP images, and preview, edit or download SVG.new designs.
+description: Draw SVG icons and diagrams from paths, trace supplied images, preview saved artwork, edit a copy and export SVG files.
 ---
 
-# Create and edit SVGs
+# Draw, trace and edit SVGs
 
-Use SVG.new for the design or image the user requested. If disconnected, ask the user to connect through Claude and approve access on SVG.new. In Claude Code, the connection is under `/mcp`. Resume the request after approval. Never ask for credentials in chat.
+Use the connector included with this plugin. If disconnected, ask the user to sign in through Claude. Resume the requested design after approval. Never ask for credentials in chat.
 
-## Draw a design
+## Draw or trace
 
-For an original icon, logo or diagram, compose explicit vector paths and use `create_svg` with `width`, `height` and `paths`. Each path needs its own `d` geometry. Use hex colors for fills and strokes. A design drawn from paths does not need a reference image.
+For a new icon, logo or diagram, compose the geometry as explicit vector paths. Set the canvas dimensions and use complete path geometry with the desired fills and strokes. Create the design with the connector and preview the saved result.
 
-## Trace an existing image
+For a trace, use only the PNG, JPEG or WebP image the user selected. Use the connector’s attached image tool. If the source is missing, ask for the image. Each image traced uses one credit.
 
-Use only the source the user specified. If it is missing, ask for it. Accept PNG, JPEG or WebP up to 20 MB per image. A trace uses one credit.
+## Revise a saved design
 
-- For an attached file, use `vectorize_file` with the provided file reference.
-- For a public HTTPS image link, pass `image_url` to `vectorize`. For a small local image use a base64 image data URL in `image`.
-- For a larger local image, use `create_upload` and send only that image to the returned signed HTTPS upload URL on `my.svg.new`. Pass the `upload_id` to `vectorize`.
+Use the saved design from this task. If the user asks about earlier work, find it in the connected account’s history. Ask for clarification if more than one design matches. Only check an account balance on request.
 
-## Inspect, edit or download
+Inspect the design with a preview to identify shapes and colors. Apply the requested changes to a copy, then preview that copy. Keep its returned identifier for subsequent edits. Retain the original identifier if the user wants both versions.
 
-Use the saved ID from the current task. For a request about earlier work, use `list_vectorizations` to find the intended design. Clarify ambiguous choices. Check `get_account` only if the user asks about the connection or credit balance.
+## Return the file
 
-Use `inspect_svg` with `preview: true` to see indexed shapes. Apply the requested changes with `edit_svg`. Use the new ID for subsequent edits and previews. Preserve the original ID if the user wants both versions.
-
-For a saved design, use `download_svg` with the chosen ID and a safe .svg filename. Set `inline: true` to request a small embedded SVG. Save the actual result if the client supports files or give the user the one-hour link. Keep links private and avoid overwriting existing files without permission. Drawing paths, inspecting, editing and downloading use no credits.
+Use the connector’s SVG export tool for the chosen version. Request an embedded SVG for a small design. Use the actual result and the requested filename. Offer a fresh export if an earlier one has expired. Keep the result private to the user. Drawing paths, inspecting, editing and exporting use no credits.

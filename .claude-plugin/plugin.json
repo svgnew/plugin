@@ -1,8 +1,8 @@
 {
   "name": "svg-vectorizer",
   "displayName": "SVG.new",
-  "description": "Draw SVG icons from paths, trace images, preview and edit copies, and download finished SVGs.",
-  "version": "1.4.0",
+  "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
+  "version": "1.4.1",
   "author": {
     "name": "SVG.new",
     "email": "contact@svg.new"

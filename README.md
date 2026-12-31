@@ -1,42 +1,23 @@
-# SVG.new for Claude
+# SVG artwork for Claude
 
-Draw a vector icon from paths or turn a PNG, JPEG or WebP image into an editable SVG. Preview the result, adjust individual shapes and save the original and an edited copy.
+Draw an icon or diagram from vector paths, or trace an image into editable shapes. Preview a design, edit a copy and keep both SVG files.
 
-## Connect
+## Try a design
 
-Add SVG.new from the Claude directory and approve the connection on SVG.new. You can create an account there or sign in to an existing one. In Claude Code you can also install the plugin from this repository.
+- Draw a two-color sailboat icon. Show me a preview and give me the SVG.
+- Make a smaller copy with orange sails. Keep the original.
+- Trace this logo and reduce the palette to four colors.
 
-```text
-/plugin marketplace add svgnew/plugin
-/plugin install svg-vectorizer@svg-new-tools
-```
+## What you can do
 
-Open `/mcp`, choose the plugin’s `svg-new` server and select **Authenticate**. The plugin uses OAuth with `https://svg.new/api/mcp`. Account credentials stay on the sign-in page.
+The plugin includes one account connection and five skills for creating and tracing designs, recoloring, simplifying palettes, removing backgrounds and processing batches. Select the connector in Claude to sign in. The same account keeps a history of saved designs.
 
-## Try it
+You can work with PNG, JPEG and WebP images. A batch holds up to ten images. Each trace and each background removal uses one credit per image. Drawing vector paths, previewing, editing and exporting files do not use credits.
 
-- “Draw a two-color sailboat icon using vector paths. Show me a preview and save it as sailboat.svg.”
-- “Make a copy with orange sails at 64 pixels wide. Keep the original and give me both files.”
-- “Trace this logo, remove the background using the original image and reduce it to four colors.”
+To continue an earlier design, ask for a preview of the saved artwork. Each edit creates a new copy. You can request either version as an SVG file.
 
-## Skills
+## Privacy
 
-| Claude Code command | Task |
-| --- | --- |
-| `/svg-vectorizer:vectorize` | Draw an icon, trace an image, inspect a saved design, edit a copy or download an SVG |
-| `/svg-vectorizer:recolor` | Replace fill colors or change selected shapes |
-| `/svg-vectorizer:simplify` | Reduce the palette |
-| `/svg-vectorizer:remove-background` | Use the original raster to remove an SVG background |
-| `/svg-vectorizer:batch` | Trace up to ten images per batch |
+The service receives the images, vector paths or edits you choose to send. It keeps saved designs in your account history while the account exists. It uses its own file storage for source images and results. Background removal sends the selected source image to Replicate for processing.
 
-## Files and credits
-
-An SVG.new account is required. Tracing and background removal each use one credit per image. Drawing paths, previews, edits and downloads use no credits. `get_account` checks the signed-in email and remaining credits.
-
-`create_svg` draws explicit vector paths. `inspect_svg` returns a shape list and an optional preview. `edit_svg` preserves the original and saves a copy with a new ID. Use that ID with `download_svg` to get a fresh one-hour download link. Keep signed links, editor links and design IDs private. Browser-only changes to a design stay in that browser.
-
-## Privacy and support
-
-The plugin sends the requested image, SVG, paths or edit instructions to SVG.new. Tracing, drawing and editing save designs in your SVG.new account history. The service retains that history while the account exists. The connector uses `https://svg.new/api/mcp` and SVG.new file storage at `https://my.svg.new` for uploads and downloads. Background removal sends the source image to Replicate for processing.
-
-[Privacy policy](https://svg.new/privacy) · [Terms](https://svg.new/terms) · [Support](https://svg.new/support) · contact@svg.new
+Treat design identifiers and shared files as private. Access to an exported file expires after one hour. You can request a fresh export of a saved design. The listing includes the publisher’s privacy policy and support details.

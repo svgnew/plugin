@@ -1,12 +1,12 @@
 ---
 name: recolor
-description: Replace colors in SVG files or change specific shapes in a saved SVG.new design.
+description: Change fill colors in a supplied SVG or adjust individual shapes in a saved vector design.
 ---
 
-# Recolor an SVG
+# Recolor SVG artwork
 
-Use the SVG.new connection and the user's chosen design. If needed, ask the user to sign in through the connection. Ask which colors to replace when the intended mapping is unclear.
+Use the included connector with the design the user selected. Clarify which colors to replace if needed.
 
-For a saved design, use its ID from the conversation or locate the requested item with `list_vectorizations`. Check `inspect_svg` with `preview: true` for shape indices and colors. Use `edit_svg` with the chosen `color_map` or `shapes`. Preview the new copy and call `download_svg` with its new ID when the user wants a file.
+For saved artwork, inspect the preview and the indexed shapes. Use a color map for a global replacement or select specific shapes for a targeted edit. Preview the new copy. Use its identifier when returning the edited SVG.
 
-For a supplied SVG, use `recolor_svg` with the SVG text in `svg` or the user’s HTTPS link in `svg_url`. For example, `{"#ff0000":"#0000ff"}` replaces red fills with blue. Return the actual SVG or its signed link. Save a separate file unless the user requested an overwrite. Recoloring uses no credits.
+For supplied SVG text, use the connector’s recoloring tool with the chosen color mapping. Keep the source intact and give the user the actual SVG result. Recoloring uses no credits.
