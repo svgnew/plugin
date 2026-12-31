@@ -2,10 +2,9 @@
   "name": "svg-vectorizer",
   "displayName": "SVG.new",
   "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "author": {
-    "name": "SVG.new",
-    "email": "contact@svg.new"
+    "name": "Nutmeg Studios LLC"
   },
   "license": "MIT",
   "keywords": [
