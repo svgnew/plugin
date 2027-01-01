@@ -1,16 +1,16 @@
 # SVG.new for Claude
 
-Draw an icon or diagram from vector paths, or trace an image into editable shapes. Preview a design, edit a copy and keep both SVG files.
+Convert PNG, JPEG and WebP images into editable SVGs. Get a download link and a link to edit the result.
 
-## Try a design
+## Try a conversion
 
-- Draw a two-color sailboat icon. Show me a preview and give me the SVG.
-- Make a smaller copy with orange sails. Keep the original.
-- Trace this logo and reduce the palette to four colors.
+- Convert this image to an editable SVG. Keep the original colors and give me the file and editor link.
+- Convert both attached logos to SVG. Give me a separate file for each.
+- Make a copy of my last SVG at 64 pixels wide and let me download it.
 
 ## What you can do
 
-The plugin includes one account connection and five skills for creating and tracing designs, recoloring, simplifying palettes, removing backgrounds and processing batches. Select the SVG.new connector in Claude to sign up or sign in, then return to your design. The same account keeps a history of saved designs.
+The plugin includes one account connection and five skills for converting images, processing batches, removing backgrounds, recoloring and simplifying palettes. You can also draw new icons from paths or edit a saved copy. Select the SVG.new connector in Claude to sign up or sign in, then return to your design. The same account keeps a history of saved designs.
 
 You can work with PNG, JPEG and WebP images. A batch holds up to ten images. Each trace and each background removal uses one credit per image. Drawing vector paths, previewing, editing and exporting files do not use credits.
 

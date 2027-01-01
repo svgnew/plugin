@@ -1,24 +1,24 @@
 ---
 name: vectorize
-description: Draw SVG icons and diagrams from paths, trace supplied images, preview saved artwork, edit a copy and export SVG files.
+description: Convert PNG, JPEG and WebP images into editable SVGs. Use for tracing an image, downloading or editing a saved design or drawing new vector paths.
 ---
 
-# Draw, trace and edit SVGs
+# Convert an image to SVG
 
-Use the connector included with this plugin. If disconnected, ask the user to sign in through Claude. Resume the requested design after approval. Never ask for credentials in chat.
+Use the connector included with this plugin. Trace the supplied original directly. Preserve shapes and colors unless the user requests changes. Each successful trace uses one credit. Send only artwork the user chose to share.
 
-## Draw or trace
+## Choose the original
 
-For a new icon, logo or diagram, compose the geometry as explicit vector paths. Set the canvas dimensions and use complete path geometry with the desired fills and strokes. Create the design with the connector and preview the saved result.
+Use the attachment tool when Claude provides a compatible file reference. Follow the file input shown by Claude. For a public HTTPS image link, use the tracing tool with that link. For multiple images, use the batch tracing skill.
 
-For a trace, use only the PNG, JPEG or WebP image the user selected. Use the attached image tool when Claude provides a compatible file reference. Otherwise use the tracing tool with the supplied image data or a source the user provided. If the image is unavailable, ask for it. Never fabricate a file reference. Each image traced uses one credit.
-
-## Revise a saved design
-
-Use the saved design from this task. If the user asks about earlier work, find it in the connected account’s history. Ask for clarification if more than one design matches. Only check an account balance on request. Keep the account email private unless requested.
-
-Inspect the design with a preview to identify shapes and colors. Apply the requested changes to a copy, then preview that copy. Keep its returned identifier for subsequent edits. Retain the original identifier if the user wants both versions.
+If only a preview or filename is visible, ask for the original file or a usable link. Never guess a reference or redraw an image requested for tracing. Respect requests to avoid uploads. If disconnected, let the user authorize the connector in Claude, then resume. Never ask for credentials in chat.
 
 ## Return the file
 
-Use the connector’s SVG export tool for the chosen version. Request an embedded SVG for a small design. Use the actual result and the requested filename. Offer a fresh export if an earlier one has expired. Keep the result private to the user. Drawing paths, inspecting, editing and exporting use no credits.
+Return the actual SVG or its one-hour download link and the editor link. Keep links and design identifiers private. For an expired download, use the connector's download tool with the saved identifier. There is no need to repeat a conversion. If a paid operation times out, reuse its original operation identifier and inputs when supported.
+
+## Other requests
+
+For earlier work, search the connected account's history. Ask which design to use if several match. Preview the selected artwork, edit a copy and keep its new identifier. Retain the original if the user wants both versions.
+
+For a new icon or diagram, create explicit paths using the requested canvas dimensions, fills and strokes. Drawing paths, previews, editing and downloads use no credits. Check the account balance only on request. Keep the account email private unless requested.

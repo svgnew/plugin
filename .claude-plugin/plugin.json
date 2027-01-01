@@ -1,12 +1,13 @@
 {
   "name": "svg-vectorizer",
   "displayName": "SVG New",
-  "description": "Draw icons, trace images into SVGs, preview designs, edit copies and export vector files.",
-  "version": "1.4.4",
+  "description": "Convert PNG, JPEG and WebP images into editable SVGs you can download.",
+  "version": "1.4.5",
   "author": {
     "name": "Nutmeg Studios LLC"
   },
   "license": "MIT",
+  "privacyPolicyUrl": "https://svg.new/privacy",
   "keywords": [
     "svg",
     "vectorize",
